@@ -1,143 +1,41 @@
-
-const schedule = {
-  Monday: [
-    ["6:30 AM", "Wake up and freshen up"],
-    ["7:00 AM", "English practice"],
-    ["8:00 AM", "Python coding"],
-    ["9:00 AM", "Japanese N5"],
-    ["10:00 AM", "Breakfast and personal work"],
-    ["11:00 AM", "Free time / project planning"],
-    ["1:00 PM", "Lunch and rest"],
-    ["3:00 PM", "Web development"],
-    ["5:00 PM", "Fitness and walk"],
-    ["7:00 PM", "Revision and hobbies"],
-    ["10:00 PM", "Sleep"]
-  ],
-  Tuesday: [
-    ["6:30 AM", "Wake up and prepare"],
-    ["7:30–9:00 AM", "MDCE class"],
-    ["9:00–10:00 AM", "Breakfast and travel"],
-    ["11:00 AM–8:00 PM", "Work"],
-    ["8:00 PM", "Return, dinner and rest"],
-    ["10:00 PM", "Sleep"]
-  ],
-  Wednesday: [
-    ["6:30 AM", "Wake up"],
-    ["7:00 AM", "English practice"],
-    ["8:00 AM", "Python practice"],
-    ["9:00 AM", "Japanese N5"],
-    ["10:00 AM", "Get ready for work"],
-    ["11:00 AM–8:00 PM", "Work"],
-    ["8:00 PM", "Dinner and rest"],
-    ["10:00 PM", "Sleep"]
-  ],
-  Thursday: [
-    ["6:30 AM", "Wake up and prepare"],
-    ["7:30–9:00 AM", "MDCE class"],
-    ["9:00–10:00 AM", "Breakfast and travel"],
-    ["11:00 AM–8:00 PM", "Work"],
-    ["8:00 PM", "Dinner and rest"],
-    ["10:00 PM", "Sleep"]
-  ],
-  Friday: [
-    ["6:30 AM", "Wake up"],
-    ["7:00 AM", "English practice"],
-    ["8:00 AM", "Web development"],
-    ["9:00 AM", "Japanese N5"],
-    ["10:00 AM", "Get ready for work"],
-    ["11:00 AM–8:00 PM", "Work"],
-    ["8:00 PM", "Dinner and rest"],
-    ["10:00 PM", "Sleep"]
-  ],
-  Saturday: [
-    ["6:30 AM", "Wake up and prepare"],
-    ["7:30–9:00 AM", "MDCE class"],
-    ["9:00–10:00 AM", "Breakfast and travel"],
-    ["11:00 AM–8:00 PM", "Work"],
-    ["8:00 PM", "Dinner and rest"],
-    ["10:00 PM", "Sleep"]
-  ],
-  Sunday: [
-    ["7:00 AM", "Wake up"],
-    ["8:00 AM", "Weekly revision"],
-    ["10:00 AM", "Anime and hobbies"],
-    ["1:00 PM", "Lunch and rest"],
-    ["3:00 PM", "Personal project"],
-    ["5:00 PM", "Fitness and walk"],
-    ["7:00 PM", "Plan next week"],
-    ["10:00 PM", "Sleep"]
-  ]
-};
-
-const days = Object.keys(schedule);
-const dayTabs = document.getElementById("days");
-const tasks = document.getElementById("tasks");
-const dayTitle = document.getElementById("dayTitle");
-const planTitle = document.getElementById("planTitle");
-const progress = document.getElementById("progress");
-const bar = document.getElementById("bar");
-
-let selectedDay = days[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1];
-
-function render() {
-  dayTabs.innerHTML = "";
-
-  days.forEach(day => {
-    const button = document.createElement("button");
-    button.textContent = day.slice(0, 3);
-    button.className = day === selectedDay ? "active" : "";
-    button.addEventListener("click", () => {
-      selectedDay = day;
-      render();
-    });
-    dayTabs.appendChild(button);
-  });
-
-  dayTitle.textContent = selectedDay;
-  planTitle.textContent = selectedDay + " Schedule";
-  tasks.innerHTML = "";
-
-  const saved = JSON.parse(localStorage.getItem("lifeos-" + selectedDay) || "[]");
-
-  schedule[selectedDay].forEach((item, index) => {
-    const label = document.createElement("label");
-    label.className = "task";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = saved.includes(index);
-
-    const text = document.createElement("span");
-    text.textContent = item[0] + " — " + item[1];
-
-    checkbox.addEventListener("change", () => {
-      const updated = JSON.parse(localStorage.getItem("lifeos-" + selectedDay) || "[]");
-
-      if (checkbox.checked && !updated.includes(index)) {
-        updated.push(index);
-      } else if (!checkbox.checked) {
-        const position = updated.indexOf(index);
-        if (position !== -1) updated.splice(position, 1);
-      }
-
-      localStorage.setItem("lifeos-" + selectedDay, JSON.stringify(updated));
-      updateProgress();
-    });
-
-    label.append(checkbox, text);
-    tasks.appendChild(label);
-  });
-
-  updateProgress();
-}
-
-function updateProgress() {
-  const saved = JSON.parse(localStorage.getItem("lifeos-" + selectedDay) || "[]");
-  const total = schedule[selectedDay].length;
-  const percent = Math.round(saved.length / total * 100);
-
-  progress.textContent = percent + "% Complete";
-  bar.style.width = percent + "%";
-}
-
-render();
+const $=s=>document.querySelector(s), today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}, uid=()=>Math.random().toString(36).slice(2,10), read=(k,f)=>{try{return JSON.parse(localStorage.getItem("slo-"+k))??f}catch{return f}}, save=(k,v)=>localStorage.setItem("slo-"+k,JSON.stringify(v)), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])), fmtDate=s=>new Date(s+"T12:00:00").toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+const defaults={tasks:[],events:[],habits:[{id:"h1",name:"Read / learn",icon:"📚",target:"Daily"},{id:"h2",name:"Practice a skill",icon:"💡",target:"Daily"},{id:"h3",name:"Move and stretch",icon:"🚶",target:"Daily"}],notes:[],goals:[{id:"g1",name:"Build Saifan Life OS",detail:"Create a useful personal productivity app",progress:15},{id:"g2",name:"Learn consistently",detail:"Keep a steady learning routine",progress:10}]};
+let data={};Object.keys(defaults).forEach(k=>data[k]=read(k,defaults[k]));let page="dashboard",calDate=new Date(),timerSeconds=25*60,timerLeft=timerSeconds,timerId=null,timerRunning=false;
+const persist=k=>save(k,data[k]), pageNames={dashboard:"Dashboard",timetable:"Timetable",tasks:"Tasks",habits:"Habit tracker",focus:"Focus timer",calendar:"Calendar",notes:"Notes",goals:"Goals",settings:"Settings"};
+function nav(p){page=p;$("#page-title").textContent=pageNames[p];document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+function modal(title,body){$("#modal-root").innerHTML='<div class="modal-backdrop" data-close><section class="modal"><h2>'+title+'</h2>'+body+'</section></div>';$("#modal-root").querySelector(".modal-backdrop").addEventListener("click",e=>{if(e.target.dataset.close!==undefined)closeModal()})}
+function closeModal(){$("#modal-root").innerHTML=""}
+function input(label,name,value="",type="text",extra=""){return '<div class="form-group"><label>'+label+'</label><input class="field" name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+extra+'></div>'}
+function selectField(label,name,opts,val){return '<div class="form-group"><label>'+label+'</label><select class="field" name="'+name+'">'+opts.map(o=>'<option '+(o[0]===val?"selected":"")+' value="'+o[0]+'">'+o[1]+'</option>').join("")+'</select></div>'}
+function openForm(kind,id){const old=id?data[kind].find(x=>x.id===id)||{}:{};let title="",fields="",submit="Save";
+if(kind==="tasks"){title=id?"Edit task":"Add task";fields=input("Task name","name",old.name)+input("Due date","date",old.date||today(),"date")+selectField("Priority","priority",[["low","Low"],["medium","Medium"],["high","High"]],old.priority||"medium")}
+if(kind==="events"){title=id?"Edit activity":"Add activity";fields=input("Activity","name",old.name)+input("Date","date",old.date||today(),"date")+input("Start time","time",old.time||"09:00","time")+input("Duration / end","duration",old.duration||"1 hour")}
+if(kind==="habits"){title=id?"Edit habit":"Add habit";fields=input("Habit name","name",old.name)+input("Icon (emoji or symbol)","icon",old.icon||"✦")}
+if(kind==="notes"){title=id?"Edit note":"New note";fields=input("Title","title",old.title)+ '<div class="form-group full"><label>Note</label><textarea class="field" name="body" rows="6">'+esc(old.body||"")+'</textarea></div>'}
+if(kind==="goals"){title=id?"Edit goal":"Add goal";fields=input("Goal","name",old.name)+input("Description","detail",old.detail||"")+input("Progress (%)","progress",old.progress??0,"number",'min="0" max="100"')}
+modal(title,'<form id="edit-form"><div class="form-grid">'+fields+'</div><div class="actions"><button type="button" class="btn secondary" data-cancel>Cancel</button><button class="btn">Save</button></div></form>');
+$("#edit-form").addEventListener("submit",e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.currentTarget));let item={...old,...v,id:old.id||uid()};if(kind==="goals")item.progress=Math.max(0,Math.min(100,Number(v.progress)||0));if(kind==="tasks")item.done=old.done||false;data[kind]=id?data[kind].map(x=>x.id===id?item:x):[item,...data[kind]];persist(kind);closeModal();render()});$("[data-cancel]").onclick=closeModal}
+function remove(kind,id){if(!confirm("Delete this item?"))return;data[kind]=data[kind].filter(x=>x.id!==id);persist(kind);render()}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t){t.done=!t.done;persist("tasks");render()}}
+function eventDone(id){let e=data.events.find(x=>x.id===id);if(e){e.done=!e.done;persist("events");render()}}
+function progressBar(n){return '<div class="progress-track"><div class="progress-fill" style="width:'+n+'%"></div></div>'}
+function taskRows(list){return list.length?'<div class="list">'+list.map(t=>'<div class="list-item"><input class="check" type="checkbox" data-task="'+t.id+'" '+(t.done?"checked":"")+'><div class="grow"><strong style="'+(t.done?"text-decoration:line-through;color:var(--muted)":"")+'">'+esc(t.name)+'</strong><small>'+ (t.date?fmtDate(t.date):"No due date")+'</small></div><span class="pill '+t.priority+'">'+t.priority+'</span><button class="btn ghost" data-edit="tasks" data-id="'+t.id+'">Edit</button></div>').join("")+'</div>':'<div class="empty">No tasks yet. Add one small next step.</div>'}
+function eventRows(list){return list.length?list.map(e=>'<div class="schedule-row '+(e.done?"done":"")+'"><span class="time">'+esc(e.time||"Anytime")+'</span><span class="dot"></span><strong>'+esc(e.name)+'</strong><input class="check" type="checkbox" data-event="'+e.id+'" '+(e.done?"checked":"")+'></div>').join(""):'<div class="empty">Nothing planned for this day yet.</div>'}
+function renderDashboard(){const d=today(),tasks=data.tasks,done=tasks.filter(t=>t.done).length,habits=data.habits,checks=read("habit-"+d,[]),ev=data.events.filter(e=>e.date===d).sort((a,b)=>(a.time||"").localeCompare(b.time||"")),pct=tasks.length?Math.round(done/tasks.length*100):0;
+return '<div class="welcome"><div><p class="kicker">MAKE TODAY COUNT</p><h2>One step at a time.</h2><p>'+fmtDate(d)+' · Progress over perfection.</p></div><button class="btn" data-add="tasks">＋ Add a task</button></div><div class="stats"><div class="stat"><span class="stat-label">Tasks completed</span><div class="stat-value">'+done+'/'+tasks.length+'</div><span class="stat-note">Keep moving forward</span></div><div class="stat"><span class="stat-label">Task progress</span><div class="stat-value">'+pct+'%</div>'+progressBar(pct)+'</div><div class="stat"><span class="stat-label">Habits today</span><div class="stat-value">'+checks.length+'/'+habits.length+'</div><span class="stat-note">Small actions add up</span></div><div class="stat"><span class="stat-label">Active goals</span><div class="stat-value">'+data.goals.length+'</div><span class="stat-note">Keep your direction clear</span></div></div><div class="dash-grid"><section class="panel"><div class="panel-head"><h3>Today's timetable</h3><button class="btn ghost" data-page="timetable">View all</button></div>'+eventRows(ev)+'</section><section class="panel"><div class="panel-head"><h3>Priority tasks</h3><button class="btn ghost" data-page="tasks">All tasks</button></div>'+taskRows(tasks.filter(t=>!t.done).slice(0,4))+'</section></div><section class="panel"><div class="panel-head"><h3>Daily habits</h3><button class="btn ghost" data-page="habits">View habits</button></div><div class="habit-grid">'+habits.map(h=>'<div class="habit"><span class="habit-icon">'+esc(h.icon)+'</span><h3>'+esc(h.name)+'</h3><p>'+h.target+'</p><button class="btn '+(checks.includes(h.id)?"secondary":"")+'" data-habit="'+h.id+'">'+(checks.includes(h.id)?"Completed ✓":"Mark complete")+'</button></div>').join("")+'</div></section>'}
+function renderTimetable(){const d=selectedScheduleDate;return '<div class="toolbar"><div><p class="kicker">PLAN YOUR TIME</p><h2>Timetable</h2></div><button class="btn" data-add="events">＋ Add activity</button></div><section class="panel"><div class="form-group"><label>Choose date</label><input class="field" type="date" id="schedule-date" value="'+d+'"></div><div style="margin-top:15px">'+eventRows(data.events.filter(e=>e.date===d).sort((a,b)=>(a.time||"").localeCompare(b.time||"")))+'</div></section>'}
+let selectedScheduleDate=today();
+function renderTasks(){const open=data.tasks.filter(t=>!t.done),complete=data.tasks.filter(t=>t.done);return '<div class="toolbar"><div><p class="kicker">GET THINGS DONE</p><h2>Tasks</h2></div><button class="btn" data-add="tasks">＋ New task</button></div><section class="panel"><div class="panel-head"><h3>To do · '+open.length+'</h3></div>'+taskRows(open)+'</section><section class="panel"><div class="panel-head"><h3>Completed · '+complete.length+'</h3></div>'+taskRows(complete)+'</section>'}
+function renderHabits(){const checks=read("habit-"+today(),[]);return '<div class="toolbar"><div><p class="kicker">CONSISTENCY BUILDS MOMENTUM</p><h2>Habit tracker</h2></div><button class="btn" data-add="habits">＋ Add habit</button></div><section class="panel"><div class="panel-head"><h3>'+fmtDate(today())+'</h3><span class="pill">'+checks.length+' / '+data.habits.length+' done</span></div><div class="habit-grid">'+data.habits.map(h=>'<div class="habit"><div class="habit-top"><span class="habit-icon">'+esc(h.icon)+'</span><button class="btn ghost" data-edit="habits" data-id="'+h.id+'">Edit</button></div><h3>'+esc(h.name)+'</h3><p>'+h.target+'</p><button class="btn '+(checks.includes(h.id)?"secondary":"")+'" data-habit="'+h.id+'">'+(checks.includes(h.id)?"Completed ✓":"Mark complete")+'</button></div>').join("")+'</div></section>'}
+function renderFocus(){return '<div class="toolbar"><div><p class="kicker">PROTECT YOUR ATTENTION</p><h2>Focus timer</h2></div></div><section class="panel timer-wrap"><p class="timer-label" id="timer-label">FOCUS SESSION</p><div class="timer" id="timer-display">'+timeText(timerLeft)+'</div><div class="timer-controls"><button class="btn" id="timer-toggle">'+(timerRunning?"Pause":"Start focus")+'</button><button class="btn secondary" id="timer-reset">Reset</button></div><div class="timer-presets"><button class="tab" data-min="15">15 min</button><button class="tab active" data-min="25">25 min</button><button class="tab" data-min="45">45 min</button><button class="tab" data-min="50">50 min</button></div><p class="muted small" style="margin-top:22px">Put distractions aside. Take a short break between sessions.</p></section>'}
+function timeText(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function renderNotes(){return '<div class="toolbar"><div><p class="kicker">THINK IT THROUGH</p><h2>Notes</h2></div><button class="btn" data-add="notes">＋ New note</button></div><div class="note-grid">'+(data.notes.length?data.notes.map(n=>'<article class="note-card"><div class="panel-head"><h3>'+esc(n.title)+'</h3><button class="btn ghost" data-edit="notes" data-id="'+n.id+'">Edit</button></div><p>'+esc(n.body)+'</p><small class="muted">'+(n.updated||"Saved")+'</small></article>').join(""):'<div class="empty">Your notes will appear here.</div>')+'</div>'}
+function renderGoals(){return '<div class="toolbar"><div><p class="kicker">KEEP YOUR EYES ON THE DIRECTION</p><h2>Goals</h2></div><button class="btn" data-add="goals">＋ Add goal</button></div><div class="goal-grid">'+(data.goals.length?data.goals.map(g=>'<article class="goal-card"><div class="panel-head"><span class="pill">GOAL</span><button class="btn ghost" data-edit="goals" data-id="'+g.id+'">Edit</button></div><h3>'+esc(g.name)+'</h3><p class="muted small">'+esc(g.detail)+'</p>'+progressBar(g.progress)+'<div class="panel-head" style="margin:8px 0 0"><small class="muted">'+g.progress+'% complete</small><button class="btn ghost" data-progress="'+g.id+'">＋ 10%</button></div></article>').join(""):'<div class="empty">Add a goal to give your effort a direction.</div>')+'</div>'}
+function renderCalendar(){const y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,daysIn=new Date(y,m+1,0).getDate(),cells=[];for(let i=0;i<start;i++)cells.push('<div class="calendar-cell muted-day"></div>');for(let n=1;n<=daysIn;n++){const date=y+"-"+String(m+1).padStart(2,"0")+"-"+String(n).padStart(2,"0"),count=data.events.filter(e=>e.date===date).length;cells.push('<div class="calendar-cell '+(date===today()?"today":"")+'" data-calendar-date="'+date+'">'+n+(count?'<small>'+count+' planned</small>':"")+'</div>')}return '<div class="toolbar"><div><p class="kicker">SEE THE BIG PICTURE</p><h2>Calendar</h2></div><button class="btn" data-add="events">＋ Add activity</button></div><section class="panel"><div class="calendar-head"><button class="btn secondary" id="cal-prev">←</button><h3>'+calDate.toLocaleDateString(undefined,{month:"long",year:"numeric"})+'</h3><button class="btn secondary" id="cal-next">→</button></div><div class="calendar-grid">'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>'<div class="calendar-cell head">'+x+'</div>').join("")+cells.join("")+'</div><p class="muted small">Tap a date to open its timetable.</p></section>'}
+function renderSettings(){return '<div class="toolbar"><div><p class="kicker">MAKE THE APP YOURS</p><h2>Settings</h2></div></div><section class="panel"><div class="settings-row"><div><strong>Appearance</strong><div class="muted small">Choose your display theme</div></div><select class="field" id="theme-select" style="width:auto"><option value="dark">Dark</option><option value="light">Light</option></select></div><div class="settings-row"><div><strong>Export your data</strong><div class="muted small">Download tasks, habits, notes and goals as JSON</div></div><button class="btn secondary" id="export-data">Export backup</button></div><div class="settings-row"><div><strong>Import backup</strong><div class="muted small">Restore a previous Saifan Life OS backup</div></div><label class="btn secondary">Choose file<input id="import-data" type="file" accept="application/json" hidden></label></div><div class="settings-row"><div><strong>Reset all data</strong><div class="muted small">This clears locally saved app data</div></div><button class="btn danger" id="reset-data">Reset</button></div></section><p class="muted small">Your data is stored in this browser on this device. Export a backup before clearing browser data.</p>'}
+function render(){document.body.classList.toggle("light",read("theme","dark")==="light");$("#today-label").textContent="YOUR PERSONAL SPACE";$("#top-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});const pages={dashboard:renderDashboard,timetable:renderTimetable,tasks:renderTasks,habits:renderHabits,focus:renderFocus,calendar:renderCalendar,notes:renderNotes,goals:renderGoals,settings:renderSettings};$("#view").innerHTML=pages[page]();if(page==="settings")$("#theme-select").value=read("theme","dark");}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-page]");if(p){e.preventDefault();nav(p.dataset.page);return}const a=e.target.closest("[data-add]");if(a){openForm(a.dataset.add);return}const ed=e.target.closest("[data-edit]");if(ed){openForm(ed.dataset.edit,ed.dataset.id);return}const h=e.target.closest("[data-habit]");if(h){let c=read("habit-"+today(),[]),id=h.dataset.habit;c=c.includes(id)?c.filter(x=>x!==id):[...c,id];save("habit-"+today(),c);render();return}const pr=e.target.closest("[data-progress]");if(pr){let g=data.goals.find(x=>x.id===pr.dataset.progress);g.progress=Math.min(100,g.progress+10);persist("goals");render();return}const cd=e.target.closest("[data-calendar-date]");if(cd){selectedScheduleDate=cd.dataset.calendarDate;nav("timetable");return}if(e.target.id==="cal-prev"){calDate=new Date(calDate.getFullYear(),calDate.getMonth()-1,1);render()}if(e.target.id==="cal-next"){calDate=new Date(calDate.getFullYear(),calDate.getMonth()+1,1);render()}});
+document.addEventListener("change",e=>{if(e.target.dataset.task)toggleTask(e.target.dataset.task);if(e.target.dataset.event)eventDone(e.target.dataset.event);if(e.target.id==="schedule-date"){selectedScheduleDate=e.target.value;render()}if(e.target.id==="theme-select"){save("theme",e.target.value);render()}});
+document.addEventListener("click",e=>{if(e.target.id==="timer-toggle"){if(timerRunning){clearInterval(timerId);timerRunning=false;e.target.textContent="Resume"}else{timerRunning=true;e.target.textContent="Pause";timerId=setInterval(()=>{timerLeft=Math.max(0,timerLeft-1);const el=$("#timer-display");if(el)el.textContent=timeText(timerLeft);if(timerLeft===0){clearInterval(timerId);timerRunning=false;$("#timer-label").textContent="SESSION COMPLETE";if("vibrate" in navigator)navigator.vibrate([150,80,150]);}},1000)}}if(e.target.id==="timer-reset"){clearInterval(timerId);timerRunning=false;timerLeft=timerSeconds;render()}if(e.target.dataset.min){clearInterval(timerId);timerRunning=false;timerSeconds=Number(e.target.dataset.min)*60;timerLeft=timerSeconds;render()}if(e.target.id==="export-data"){const payload={version:1,exportedAt:new Date().toISOString(),data:Object.fromEntries(Object.keys(defaults).map(k=>[k,data[k]])),habitsToday:read("habit-"+today(),[])};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="saifan-life-os-backup.json";a.click();URL.revokeObjectURL(url)}if(e.target.id==="reset-data"&&confirm("Clear all Saifan Life OS data on this device?")){Object.keys(localStorage).filter(k=>k.startsWith("slo-")).forEach(k=>localStorage.removeItem(k));data=JSON.parse(JSON.stringify(defaults));render()}});
+document.addEventListener("change",e=>{if(e.target.id==="import-data"&&e.target.files[0]){const reader=new FileReader();reader.onload=()=>{try{const b=JSON.parse(reader.result);Object.keys(defaults).forEach(k=>{if(Array.isArray(b.data?.[k])){data[k]=b.data[k];persist(k)}});if(Array.isArray(b.habitsToday))save("habit-"+today(),b.habitsToday);render();alert("Backup restored.")}catch{alert("That backup file could not be read.")}};reader.readAsText(e.target.files[0])}});
+nav("dashboard");
