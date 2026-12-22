@@ -1,0 +1,19 @@
+{
+  "name": "Saifan Life OS",
+  "short_name": "Life OS",
+  "description": "Personal productivity and daily goals tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07131c",
+  "theme_color": "#07131c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

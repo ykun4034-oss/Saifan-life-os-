@@ -1,0 +1,144 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 14px;
+  width: 100%;
+  min-height: 100vh;
+  background: #07131c;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+header {
+  padding: 25px 5px;
+  text-align: center;
+}
+
+header > p:first-child {
+  color: #38bdf8;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+h1 span {
+  color: #38bdf8;
+}
+
+.panel {
+  width: 100%;
+  background: #122330;
+  border: 1px solid #263d4c;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 16px 0;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+#progress {
+  color: #38bdf8;
+}
+
+.track {
+  height: 9px;
+  background: #263d4c;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #38bdf8;
+  transition: width 0.3s;
+}
+
+#days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+#days button,
+.task {
+  background: #122330;
+  color: #f1f5f9;
+  border: 1px solid #345064;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+}
+
+#days button.active {
+  background: #075985;
+  border-color: #38bdf8;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  width: 100%;
+}
+
+.task input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #38bdf8;
+}
+
+.task span {
+  line-height: 1.5;
+}
+
+footer {
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+/* MOBILE WIDTH FIX */
+html,
+body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+body {
+  padding: 14px !important;
+  overflow-x: hidden;
+}
+
+main.app {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}

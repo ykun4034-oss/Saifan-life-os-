@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+
+  <title>Saifan Life OS</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <main class="app">
+
+    <header>
+      <p>PERSONAL PRODUCTIVITY SYSTEM</p>
+      <h1>SAIFAN <span>LIFE OS</span></h1>
+      <p>Build skills. Keep balance. Move forward.</p>
+    </header>
+
+    <section class="panel">
+      <h2 id="dayTitle">Monday</h2>
+      <h3 id="progress">0% Complete</h3>
+      <div class="track">
+        <div id="bar"></div>
+      </div>
+    </section>
+
+    <nav id="days"></nav>
+
+    <section class="panel">
+      <h2 id="planTitle">Monday Schedule</h2>
+      <div id="tasks"></div>
+    </section>
+
+    <footer>
+      <p>SAIFAN LIFE OS • YOUR DAILY PROGRESS</p>
+    </footer>
+
+  </main>
+
+  <script src="./app.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then(() => console.log("Offline support ready"))
+          .catch(error => console.error("Service Worker:", error));
+      });
+    }
+  </script>
+</body>
+</html>
