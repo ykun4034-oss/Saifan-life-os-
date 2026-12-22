@@ -1,58 +1,40 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07131c">
-
-  <title>Saifan Life OS</title>
-
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="A personal dashboard for planning, focus, habits and goals.">
+<title>Saifan Life OS</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
-  <main class="app">
-
-    <header>
-      <p>PERSONAL PRODUCTIVITY SYSTEM</p>
-      <h1>SAIFAN <span>LIFE OS</span></h1>
-      <p>Build skills. Keep balance. Move forward.</p>
-    </header>
-
-    <section class="panel">
-      <h2 id="dayTitle">Monday</h2>
-      <h3 id="progress">0% Complete</h3>
-      <div class="track">
-        <div id="bar"></div>
-      </div>
-    </section>
-
-    <nav id="days"></nav>
-
-    <section class="panel">
-      <h2 id="planTitle">Monday Schedule</h2>
-      <div id="tasks"></div>
-    </section>
-
-    <footer>
-      <p>SAIFAN LIFE OS • YOUR DAILY PROGRESS</p>
-    </footer>
-
-  </main>
-
-  <script src="./app.js"></script>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js")
-          .then(() => console.log("Offline support ready"))
-          .catch(error => console.error("Service Worker:", error));
-      });
-    }
-  </script>
-</body>
-</html>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="#" data-page="dashboard"><span class="brand-mark">S</span><span>SAIFAN <b>LIFE OS</b><small>PERSONAL COMMAND CENTER</small></span></a>
+<nav id="side-nav" class="side-nav">
+<button class="nav-item active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+<button class="nav-item" data-page="timetable"><span>▦</span>Timetable</button>
+<button class="nav-item" data-page="tasks"><span>✓</span>Tasks</button>
+<button class="nav-item" data-page="habits"><span>◈</span>Habits</button>
+<button class="nav-item" data-page="focus"><span>◷</span>Focus</button>
+<button class="nav-item" data-page="calendar"><span>▣</span>Calendar</button>
+<button class="nav-item" data-page="notes"><span>✎</span>Notes</button>
+<button class="nav-item" data-page="goals"><span>◎</span>Goals</button>
+</nav>
+<div class="sidebar-bottom"><button class="nav-item" data-page="settings"><span>⚙</span>Settings</button><p>BUILD YOUR DAY. BUILD YOUR FUTURE.</p></div>
+</aside>
+<main class="main-area">
+<header class="topbar"><div><p class="eyebrow" id="today-label">YOUR PERSONAL SPACE</p><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><span class="date-chip" id="top-date"></span><button class="avatar" aria-label="Profile">S</button></div></header>
+<div id="view" class="view" aria-live="polite"></div>
+</main>
+</div>
+<nav class="mobile-nav" id="mobile-nav">
+<button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="timetable"><span>▦</span>Plan</button><button data-page="tasks"><span>✓</span>Tasks</button><button data-page="habits"><span>◈</span>Habits</button><button data-page="focus"><span>◷</span>Focus</button><button data-page="notes"><span>✎</span>Notes</button>
+</nav>
+<div id="modal-root"></div>
+<script src="./app.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));}</script>
+</body></html>
